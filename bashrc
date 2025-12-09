@@ -264,6 +264,28 @@ alias g1='CUDA_VISIBLE_DEVICES=1'
 alias g2='CUDA_VISIBLE_DEVICES=2'
 alias g3='CUDA_VISIBLE_DEVICES=3'
 
+
+capture() {
+    local tmp="$HOME/.last_output"
+    "$@" | tee "$tmp"
+}
+
+searchout() {
+    if [ ! -f "$HOME/.last_output" ]; then
+        echo "No captured output yet."
+        return 1
+    fi
+    less "$HOME/.last_output"
+}
+
+fzo() {
+    if [ ! -f "$HOME/.last_output" ]; then
+        echo "No captured output yet."
+        return 1
+    fi
+    fzf < "$HOME/.last_output"
+}
+
 ########################
 # Final message
 ########################
